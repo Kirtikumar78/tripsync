@@ -9,7 +9,7 @@ import com.tripsync.invitation.entity.InvitationStatus;
 import com.tripsync.invitation.entity.TripInvitation;
 
 public interface TripInvitationRepository extends JpaRepository<TripInvitation, Long> {
-	List<TripInvitation>findByEmailIgnoreCase(String inviteeEmail);
+	List<TripInvitation>findByInviteeEmailIgnoreCase(String inviteeEmail);
 	List<TripInvitation>findByTripId(Long tripId);
 	Optional<TripInvitation>findByTripIdAndInviteeEmailIgnoreCase(Long id,String inviteeEmail);
 	boolean existsByTripIdAndInviteeEmailIgnoreCaseAndStatus(Long tripId,String inviteeEmail,InvitationStatus invitationStatus);
